@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Stock Consultant Agent — Static</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📈 <strong>StockSense</strong></div>
+    <div class="usage-display">
+      <div id="usage-portfolios">0</div>
+      <div class="small">Portfolios analyzed today</div>
+      <div id="usage-advices">0</div>
+      <div class="small">Advices generated today</div>
+      <div id="usage-amount">₹0</div>
+      <div class="small">Amount spent today</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel panel-left">
+      <h2>Build Portfolio</h2>
+      <div class="controls">
+        <select id="symbol"></select>
+        <input id="qty" type="number" placeholder="Quantity" />
+        <input id="avg" type="number" placeholder="Avg price (₹)" />
+        <button id="addBtn">Add</button>
+      </div>
+
+      <div class="portfolio-block">
+        <h3>Your Holdings</h3>
+        <table id="holdingsTable">
+          <thead><tr><th>Symbol</th><th>Qty</th><th>Avg ₹</th><th>Value ₹</th><th>Action</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="actions">
+        <button id="analyzeBtn" class="primary">🔍 Analyze Portfolio (₹20 + ₹5/advice)</button>
+        <button id="resetUsageBtn" class="muted">Reset Today's Usage</button>
+      </div>
+    </section>
+
+    <section class="panel panel-right">
+      <div class="top-row">
+        <h2>Analysis & Visuals</h2>
+        <div id="filterInfo" class="filter-info hidden">
+          Showing only: <span id="filterSymbol"></span>
+          <button id="showAllBtn">Show all</button>
+        </div>
+      </div>
+
+      <div id="advices" class="advices"></div>
+
+      <div class="charts">
+        <div class="chart-card">
+          <h4>Portfolio Distribution</h4>
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h4 id="historyTitle">Price history (7 days)</h4>
+          <canvas id="lineChart"></canvas>
+        </div>
+      </div>
+
+      <div class="billing" id="billingBlock"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Static demo • Mock prices • Rules: ≥+15% → Reduce, -10%→Buy, else Hold.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
